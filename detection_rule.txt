@@ -1,0 +1,27 @@
+
+
+title: Suspicious Encoded PowerShell Execution
+id: 8f3a9c2d-1e4b-4f5a-9c3d-2e1f4a5b6c7d
+status: stable
+description: Detects suspicious PowerShell execution with encoded commands, hidden window, and no profile, often used in post-exploitation.
+author: Detection Engineer
+date: 2026-07-25
+modified: 2026-07-25
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4688
+        Image|contains: 'powershell.exe'
+        CommandLine|contains:
+            - '-enc'
+            - '-nop'
+            - '-w hidden'
+    condition: selection
+falsepositives:
+    - Legitimate administrative tasks using encoded scripts (rare)
+level: high
